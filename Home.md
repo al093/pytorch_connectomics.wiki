@@ -21,14 +21,14 @@ The skeleton file path points to an h5 file which contain the skeleton nodes and
 1.4 Visualize the context and the flux fields in Neurglancer(NG) using a helper script created by me [here](https://github.com/al093/pytorch_connectomics/blob/master/scripts/visualize.py). If you dont have NG, install it first: `pip install neuroglancer`
 
 1.4.1 Run the script with `python -i visualize.py`, and visualize the output files by calling appropriate `show()` methods, as below:
->>> res = [11, 11, 28]
->>> im = read_hf('/n/pfister_lab2/Lab/vcg_connectomics/EM/segEM/skeletonData/processed/cortex_training_raw.h5')
->>> show_array(im/255.0, 'im-train')
->>> show_skeleton('/n/pfister_lab2/Lab/vcg_connectomics/EM/segEM/skeletonData/processed/cortex_training_skeletons.h5')
+> res = [11, 11, 28]
+> im = read_hf('/n/pfister_lab2/Lab/vcg_connectomics/EM/segEM/skeletonData/processed/cortex_training_raw.h5')
+> show_array(im/255.0, 'im-train')
+> show_skeleton('/n/pfister_lab2/Lab/vcg_connectomics/EM/segEM/skeletonData/processed/cortex_training_skeletons.h5')
 
->>> output_base_path = 'the/output/path/you/saved/skeleton/data/into'
->>> show(output_base_path + 'skeleton_context.h5', 'skel-context') # basically dilated skeletons
->>> show(output_base_path + 'grad_distance_context.h5', 'skel-flux') # skeleton flux, the target training volume.
+> output_base_path = 'the/output/path/you/saved/skeleton/data/into'
+> show(output_base_path + 'skeleton_context.h5', 'skel-context') # basically dilated skeletons
+> show(output_base_path + 'grad_distance_context.h5', 'skel-flux') # skeleton flux, the target training volume.
 
 
 
