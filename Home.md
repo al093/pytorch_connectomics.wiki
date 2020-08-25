@@ -34,6 +34,34 @@ term:~$ show(output_base_path + 'skeleton_context.h5', 'skel-context') # process
 term:~$ show_grad_as_color(output_base_path + 'grad_distance_context.h5', 'skel-flux') # skeleton flux - the target training volume.
 ```
 
+### 2.  Train model for flux.
 
+After we have got the gt flux volumes, we can start training our model. To train for flux, the script trainFlux.py needs to be called with appropriate arguments:
 
+I would suggest to have a 'job' file which can be saved for later reference as below. All the h5 files needed for training are created by `createSkeletonsTrainData.py`. At this stage we just need to fill in appropriate values for every argument.
 
+```
+#!/bin/bash
+python trainFlux.py -- \
+-o <path to save model files, ./output> \ 
+-en <experiment name, my_first_flux_training?> \
+-lr <learning rate, 1e-3?> \
+--iteration-total <total iterations, 40000?> \
+--iteration-save <save iteration per this step, 2000?> \
+-g <num gpus to use, 4?> \
+-c <num of dataloading threads, 10?> \
+-b <batch size, 8?> \
+-mi <model input size, maybe 32, 128, 128> \
+-ac <model architecture, keep fluxNet> \
+--task <keep 4 for flux training> \
+--out-channel <keep 3 for flux> \
+--in-channel <keep 1 for flux> \
+--data-aug <True if you want data augmentation>
+-dn <path to segEM image files, seperated by '@' and same for other arguments below>
+-fn <path to segEM flux files: grad_distance_context.h5>
+-ln <path to segEM flux context files: skeleton_context.h5 >
+-sp <path to segEM sampling locations file: context_positions.h5>
+-skn <path to segEM skeleton file: skeleton.h5>
+```
+
+To visualize the training curves a Tensorboard server can be started in the output dir. 
