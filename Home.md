@@ -65,3 +65,7 @@ python trainFlux.py -- \
 ```
 
 To visualize the training curves a Tensorboard server can be started in the output dir. 
+
+### 3. Running evaluation to judge performance.
+
+<Work in progress>
