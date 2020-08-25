@@ -34,7 +34,7 @@ term:~$ show(output_base_path + 'skeleton_context.h5', 'skel-context') # process
 term:~$ show_grad_as_color(output_base_path + 'grad_distance_context.h5', 'skel-flux') # skeleton flux - the target training volume.
 ```
 
-### 2.  Train model for flux.
+### 2.  Train model for Flux.
 
 After we have got the gt flux volumes, we can start training our model. To train for flux, the script trainFlux.py needs to be called with appropriate arguments:
 
