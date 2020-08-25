@@ -68,4 +68,4 @@ To visualize the training curves a Tensorboard server can be started in the outp
 
 ### 3. Running evaluation to judge performance.
 
-<Work in progress>
+ Work in progress...
