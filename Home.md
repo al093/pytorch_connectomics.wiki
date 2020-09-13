@@ -68,4 +68,36 @@ To visualize the training curves a Tensorboard server can be started in the outp
 
 ### 3. Running evaluation to judge performance.
 
- Work in progress...
+#### 3.1 Validation
+The script `EvaluateFlux.py` can be used to judge the performance of the model at multiple checkpoints and also with different threshold values for skeleton extraction from flux.
+To use EvaluateFlux for segEM dataset, I have hardcoded the input image paths and ground truths, but it can be easily extended for other datasets by implementing a get[Dataset]() function, which provides all volumes needed for running the inference and calculating ERL(estimated run length) and PR(precision-recall) metrics.
+
+`EvaluateFlux.py` expects the following cmd args:
+```
+#!/bin/bash
+ipython --pdb evaluateFlux.py -- \
+--exp-name <Experiment name, e.g. VISOR40_singleScale_noAug_eval> \
+-g <num of gpus to use for inference, e.g. 1> \
+-c <num of parallel data loaders, e.g. 6> \
+-b <input batch size, e.g. 16> \
+-mi <network input size, e.g. 64,192,192> \
+-ac <model architecture, e.g. fluxNet> \
+--task <index of the task for flux its: 4> \
+--out-channel 3 \
+--in-channel 1 \
+--method ours \
+--tune True \
+--dataset <which dataset to evaluate, e.g. segEM> \
+--set <which subset to run eval on, eg. val, possible values: train, val, test> \
+--model-dir <Model directory, eg. /n/home11/averma/pytorch_connectomics/outputs/visor40/visor40_singleScale_noAug/, the script runs eval using all checkpoints> \
+--div-threshold <threshold for extracting skeletons, eg. 0.60, (between 0 to 1). It is optional, if not provided it runs all hard-coded values>\
+```
+
+Note: If running the same exp again, the script avoids running model inference and the skeleton extraction if the output files are already present in the output paths. To avoid this use --force-run-inference True (for running the model) and --force-run-skeleton True (for skeleton extraction)
+
+The final metric scores are saved in a `json` file as a python `dict`. 
+```
+result = {model_checkpoint_1:{threshold_value_1:{pr:score, erl:score ...}, threshold_value_2:{pr:score, erl:score ...}, ....}, 
+          model_checkpoint_2:{threshold_value_1:{pr:score, erl:score ...}, ...}
+```
+
